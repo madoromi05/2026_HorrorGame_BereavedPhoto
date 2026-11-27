@@ -18,6 +18,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float _speedAfterAnalysis = 5.5f;          // 別種類の解析完了時に切り替える移動速度
     [SerializeField] private float _chaseDestUpdateInterval = 0.6f;     // 目的地再計算
     [SerializeField] private float _catchDistance = 3.0f;               // 捕まえる判定の距離
+    [SerializeField] private float _destinationSnapRadius = 3f;         // 目的地から床（NavMesh）を探す半径。プレイヤーは床から約 2m 上にいるので、それより広くする
 
     private NavMeshAgent    _agent;
     private Transform       _player;
@@ -171,13 +172,16 @@ public class EnemyController : MonoBehaviour
 
     private void RouteTo(Vector3 destination)
     {
+        bool onFloor = NavMesh.SamplePosition(destination, out var floor, _destinationSnapRadius, _agent.areaMask);	// 床から離れた目的地のままでは CalculatePath が道を見つけられないため、床に下ろす
+        if (onFloor) destination = floor.position;
+
         if (_routeKeeper == null)
         {
             _agent.SetDestination(destination);
             return;
         }
 
-        if (!_agent.CalculatePath(destination, _candidatePath)) return;	// 目的地への道が無い時は今の経路のまま進む
+        if (!onFloor || !_agent.CalculatePath(destination, _candidatePath)) return;	// 床か道が無い時は今の経路のまま進む
         if (_routeKeeper.ShouldSwitch(_agent, _candidatePath))
             _agent.SetPath(_candidatePath);
     }
