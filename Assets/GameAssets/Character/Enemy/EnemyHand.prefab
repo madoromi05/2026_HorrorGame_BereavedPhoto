@@ -83,6 +83,7 @@ GameObject:
   - component: {fileID: 122567067461202211}
   - component: {fileID: 8764619439686574200}
   - component: {fileID: 2069941807341888774}
+  - component: {fileID: 5318402276914037521}
   m_Layer: 6
   m_Name: Enemy2Face
   m_TagString: Untagged
@@ -409,3 +410,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _ghostType: 1
+--- !u!114 &5318402276914037521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4622868555376233439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f513c9d1477ba7dda6900c6f70fde452, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _turnBackShortcut: 40
+  _turnBackAngle: 120

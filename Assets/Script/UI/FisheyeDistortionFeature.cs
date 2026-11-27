@@ -38,6 +38,7 @@ public class FisheyeDistortionFeature : ScriptableRendererFeature
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
     {
         if (_runtimeMaterial == null) return;
+        if (renderingData.cameraData.cameraType != CameraType.Game) return;	// Scene ビューやプレビューのカメラには魚眼をかけない
         renderer.EnqueuePass(_pass);
     }
 }

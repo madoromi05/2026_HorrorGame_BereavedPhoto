@@ -62,6 +62,7 @@ public class VhsFeature : ScriptableRendererFeature
     {
         // マテリアル未設定、または現在のシーンで無効ならパスごと停止する
         if (_runtimeMaterial == null || !_isEnabled) return;
+        if (renderingData.cameraData.cameraType != CameraType.Game) return;	// Scene ビューやプレビューのカメラには VHS をかけない
         renderer.EnqueuePass(_pass);
     }
 

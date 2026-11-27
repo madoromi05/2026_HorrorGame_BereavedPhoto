@@ -5,6 +5,7 @@ using UnityEngine.AI;
 /// NavMeshAgent を使った敵AI
 /// スタートルームをプレイヤーが脱出した時点で Activate() が呼ばれ、
 /// 以降はプレイヤーを常時追跡しながら常にプレイヤー方向を向く
+/// 目的地は IChaseDestinationProvider、新しい経路に乗り換えるかは ChaseRouteKeeper が決める
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
 public class EnemyController : MonoBehaviour
@@ -26,6 +27,8 @@ public class EnemyController : MonoBehaviour
     private Coroutine       _stunCoroutine;		// 動いているスタン。null ならスタン中ではない
 
     private IChaseDestinationProvider _destinationProvider;	// 目的地の決め方を差し替える拡張点（HandEnemy の先回りなど）。無ければ現在位置を追う
+    private ChaseRouteKeeper          _routeKeeper;			// 経路を乗り換えるかを決める部品。無ければ毎回一番短い経路に乗り換える
+    private NavMeshPath               _candidatePath;		// 乗り換え先の候補。目的地を決め直すたびに使い回す
 
     public bool IsActivated => _isActivated;
 
@@ -35,6 +38,8 @@ public class EnemyController : MonoBehaviour
         _agent.updateRotation = false;
         _agent.speed = _chaseSpeed;
         TryGetComponent(out _destinationProvider);
+        TryGetComponent(out _routeKeeper);
+        _candidatePath = new NavMeshPath();
     }
 
     private void OnEnable()  => EnemyRegistry.Register(this);
@@ -159,8 +164,21 @@ public class EnemyController : MonoBehaviour
             Vector3 destination = _destinationProvider != null
                 ? _destinationProvider.GetChaseDestination(_player)
                 : _player.position;
-            _agent.SetDestination(destination);
+            RouteTo(destination);
             _chaseDestTimer = _chaseDestUpdateInterval;
         }
+    }
+
+    private void RouteTo(Vector3 destination)
+    {
+        if (_routeKeeper == null)
+        {
+            _agent.SetDestination(destination);
+            return;
+        }
+
+        if (!_agent.CalculatePath(destination, _candidatePath)) return;	// 目的地への道が無い時は今の経路のまま進む
+        if (_routeKeeper.ShouldSwitch(_agent, _candidatePath))
+            _agent.SetPath(_candidatePath);
     }
 }

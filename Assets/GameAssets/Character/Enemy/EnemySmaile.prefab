@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 401765894737810294}
   - component: {fileID: 4177114929683004707}
   - component: {fileID: 3382172691781566444}
+  - component: {fileID: 6720593184426710938}
   m_Layer: 6
   m_Name: EnemyFace
   m_TagString: Untagged
@@ -392,3 +393,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3581032507768224593}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6720593184426710938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4249624240167772651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f513c9d1477ba7dda6900c6f70fde452, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _turnBackShortcut: 40
+  _turnBackAngle: 120
