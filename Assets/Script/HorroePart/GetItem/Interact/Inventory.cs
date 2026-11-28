@@ -17,6 +17,7 @@ namespace HorrorGame.Item
         public event Action<ItemType, int> OnItemCountChanged;
 
         private readonly Dictionary<ItemType, int> _acquiredItems = new();
+        private readonly HashSet<ItemType> _everAcquiredTypes = new();	// AddItem で拾ったことのある種類。使い切っても消さない。初期付与とデバッグの追加では記録しない
 
         /// アイテムを取得済みリストに追加し、各イベントを発火する
         public void AddItem(ItemData itemData)
@@ -29,6 +30,7 @@ namespace HorrorGame.Item
 
             _acquiredItems.TryGetValue(itemData.ItemType, out int current);
             _acquiredItems[itemData.ItemType] = current + 1;
+            _everAcquiredTypes.Add(itemData.ItemType);
             OnItemAdded?.Invoke(itemData);
             OnItemCountChanged?.Invoke(itemData.ItemType, _acquiredItems[itemData.ItemType]);
 
@@ -56,6 +58,8 @@ namespace HorrorGame.Item
         /// 指定種類のアイテムを1個以上取得しているか。ドア判定などに使う
         public bool HasItem(ItemType type) =>
             _acquiredItems.TryGetValue(type, out int c) && c > 0;
+
+        public bool HasEverAcquired(ItemType type) => _everAcquiredTypes.Contains(type);	// 指定種類を一度でも拾ったか。初めて拾ったときだけ説明を出す判定に使う
 
         /// 指定種類のアイテム所持数を返す
         public int GetItemCount(ItemType type) =>

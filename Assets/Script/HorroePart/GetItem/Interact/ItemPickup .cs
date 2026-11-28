@@ -45,13 +45,13 @@ namespace HorrorGame.Item
 
             OperationTutorialUI.HideIfActive();	// アイテムを取得したら、チュートリアル用の操作UIが有効なら非表示にする
 
-            // 妨害アイテムは初回取得時のみ名前・説明を表示し、2回目以降は表示しない
-            // AddItemで所持数が増える前に取得済みかどうかを判定しておく
-            bool alreadyOwned = inventory.HasItem(_item.ItemType);
+            // 妨害アイテムは初めて拾ったときだけ名前・説明を出す。使い切ってから拾い直しても出さない
+            // AddItem で拾った記録が付く前に確かめておく
+            bool pickedUpBefore = inventory.HasEverAcquired(_item.ItemType);
 
             inventory.AddItem(_item);
 
-            if (_item.ItemType != ItemType.ObstructionItem || !alreadyOwned)
+            if (_item.ItemType != ItemType.ObstructionItem || !pickedUpBefore)
                 _uiPresenter?.Show(_item);
 
             AudioManager.Instance?.PlaySe(SeType.ItemPickup);

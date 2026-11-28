@@ -31,7 +31,7 @@ namespace HorrorGame.Dungeon
         }
 
         /// <summary>
-        /// roomParent配下の全MemoItem・ItemPickupにPresenterとInventoryを注入する
+        /// roomParent配下の全MemoItem・ItemPickupと、通路に置いたお札に、PresenterとInventoryを注入する
         /// SectionPlacer.Place()の後に呼ぶこと
         /// </summary>
         public void Initialize(Transform roomParent)
@@ -51,8 +51,12 @@ namespace HorrorGame.Dungeon
             foreach (var memo in roomParent.GetComponentsInChildren<MemoItem>())
                 memo.Init(_memoUIPresenter, inventory);
 
-            // アイテム（ItemPickup）は部屋には配置せず、通路にランダム配置されたお札のみ初期化する
-            // 部屋プレハブに埋め込まれた ItemPickup は SectionPlacer 側で除去済み
+            // 部屋プレハブに埋め込まれたアイテム（スタートの部屋のお札など）は、拾うと消す
+            // 置き直しの係を渡さないのは、置き直して回すお札を通路に置いた分だけにするため
+            foreach (var pickup in roomParent.GetComponentsInChildren<ItemPickup>())
+                pickup.Init(_itemGetUIPresenter);
+
+            // 通路にランダム配置されたお札は、拾うとプレイヤーから離れた所へ置き直す
             var ofudaParent = _dungeonGenerator.OfudaParent;
             if (ofudaParent != null)
             {
