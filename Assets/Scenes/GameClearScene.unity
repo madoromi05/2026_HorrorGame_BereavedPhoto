@@ -363,75 +363,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    2D Artist
-
-    Raiki Ihara
-
-
-
-
-
-    Sound
-    Creater
-
-    Kousei Takatsuka
-
-
-
-
-
-    Engineer
-
-    Eiki Matui
-
-
-
-
-
-    Specla
-    Thanks
-
-    Yuki Yamaguti
-
-
-
-
-
-    SFX by OtoLogic'
+  m_text: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2D Artist\nsweets\n\n\n\n\nSound
+    Creater\nk\u30ED\u30FC\u30C9\n\n\n\n\nEnginee & ProjectManager\nmadoromi\n\n\n\n\nSpecla
+    Thanks\n\u304F\u308D\u3093\n\n\n\n\nSFX by OtoLogic"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5968d8c9be9077f47bbe660c2d54e0a7, type: 2}
   m_sharedMaterial: {fileID: -6535646486586916482, guid: 5968d8c9be9077f47bbe660c2d54e0a7, type: 2}
